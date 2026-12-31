@@ -141,7 +141,7 @@ export async function resolveTarballUrl(
 	try {
 		const res = await fetchImpl(
 			`https://api.github.com/repos/${ repo }/releases/latest`,
-			{ headers: { 'User-Agent': 'create-wprig' } }
+			{ headers: { 'User-Agent': '@wprig/rig-init' } }
 		);
 		if ( res.ok ) {
 			const data = await res.json();
@@ -190,8 +190,8 @@ export function applyParadigmConfig( targetDir, paradigm ) {
 function printHelp() {
 	console.log( `
 Usage:
-  npx create-wprig <theme-slug> [options]
-  bunx create-wprig <theme-slug> [options]
+  npx @wprig/rig-init <theme-slug> [options]
+  bunx @wprig/rig-init <theme-slug> [options]
 
 Options:
   --version <tag>       Download a specific WP Rig release tag (e.g. v3.5)
@@ -221,7 +221,7 @@ export async function runCli( argv ) {
 
 	if ( ! opts.slug ) {
 		printHelp();
-		throw new Error( 'Please provide a theme slug (e.g. npx create-wprig my-theme).' );
+		throw new Error( 'Please provide a theme slug (e.g. npx @wprig/rig-init my-theme).' );
 	}
 
 	if ( ! /^[a-z0-9][a-z0-9_-]*$/.test( opts.slug ) ) {
@@ -267,7 +267,7 @@ export async function runCli( argv ) {
 
 	console.log( `Downloading WP Rig (${ label })...` );
 	const response = await fetch( url, {
-		headers: { 'User-Agent': 'create-wprig' },
+		headers: { 'User-Agent': '@wprig/rig-init' },
 	} );
 	if ( ! response.ok ) {
 		throw new Error(
@@ -319,7 +319,7 @@ export async function runCli( argv ) {
 		execFileSync( 'git', [ 'add', '-A' ], { cwd: targetDir, stdio: 'inherit' } );
 		execFileSync(
 			'git',
-			[ 'commit', '-m', `Initial commit: scaffold ${ opts.slug } with create-wprig` ],
+			[ 'commit', '-m', `Initial commit: scaffold ${ opts.slug } with @wprig/rig-init` ],
 			{ cwd: targetDir, stdio: 'inherit' }
 		);
 	}

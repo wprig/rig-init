@@ -1,4 +1,4 @@
-# `create-wprig`
+# `@wprig/rig-init`
 
 Zero-git scaffolder for new [WP Rig](https://github.com/wprig/wprig) WordPress themes.
 
@@ -8,14 +8,10 @@ From inside your site's `wp-content/themes/` directory:
 
 ```bash
 # npm
-npx create-wprig my-theme
-# or
-npm create wprig my-theme
+npx @wprig/rig-init my-theme
 
 # Bun
-bunx create-wprig my-theme
-# or
-bun create wprig my-theme
+bunx @wprig/rig-init my-theme
 ```
 
 ## Options
