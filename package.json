@@ -1,0 +1,36 @@
+{
+  "name": "create-wprig",
+  "version": "0.1.0",
+  "description": "Zero-git scaffolder for new WP Rig WordPress themes (npx create-wprig / bunx create-wprig).",
+  "type": "module",
+  "bin": {
+    "create-wprig": "./bin/create-wprig.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "wordpress",
+    "wprig",
+    "theme",
+    "starter-theme",
+    "scaffold",
+    "create"
+  ],
+  "author": "The WP Rig Contributors",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wprig/create-wprig.git"
+  },
+  "homepage": "https://github.com/wprig/create-wprig#readme"
+}
